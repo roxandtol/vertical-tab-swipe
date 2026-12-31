@@ -31,7 +31,9 @@ local function reset_dispatched()
     dispatched = {}
 end
 
-local script_path = "/home/rodrigo/Proyectos/vertical-tab-swipe/hyprland/firefox-vertical-tab-swipe.lua"
+local source = debug.getinfo(1, "S").source:sub(2)
+local test_dir = source:match("^(.*)[/\\]") or "."
+local script_path = test_dir .. "/../hyprland/firefox-vertical-tab-swipe.lua"
 dofile(script_path)
 
 -- 1. Gesture registration shape

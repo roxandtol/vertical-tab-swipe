@@ -5,7 +5,7 @@
   "description": "Smoothly switch vertical tabs via keyboard shortcuts driven by 3-finger trackpad gestures.",
   "browser_specific_settings": {
     "gecko": {
-      "id": "vertical-tab-swipe@rodrigo.local",
+      "id": "vertical-tab-swipe@roxandtol.github.io",
       "strict_min_version": "140.0",
       "data_collection_permissions": {
         "required": [

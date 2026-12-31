@@ -16,7 +16,7 @@ Because Firefox WebExtensions cannot read raw multi-finger trackpad gestures dir
 **For immediate testing (temporary add-on):**
 1. Open `about:debugging#/runtime/this-firefox` in Firefox.
 2. Click **Load Temporary Add-on…**.
-3. Select `/home/rodrigo/Proyectos/vertical-tab-swipe/extension/manifest.json`.
+3. Select `extension/manifest.json` in this repository.
 
 **Permanent installation (Mozilla AMO unlisted signing):**
 
@@ -25,9 +25,9 @@ Release Firefox requires Mozilla-signed add-ons. This extension declares `"data_
 *Option A — Web upload (fastest, ~2 minutes):*
 1. Go to https://addons.mozilla.org/developers/addon/submit/distribution and sign in with a Mozilla account.
 2. Select **On your own** (private/unlisted).
-3. Upload `/home/rodrigo/Proyectos/vertical-tab-swipe/dist/vertical-tab-swipe.xpi` (rebuild anytime with `./scripts/package.sh`).
+3. Upload `dist/vertical-tab-swipe.xpi` (build it with `./scripts/package.sh`).
 4. Wait for automated validation and signing (typically 1–5 minutes), then download the signed `.xpi`.
-5. Drag and drop the signed `.xpi` onto a Firefox window (or run `firefox ~/Descargas/<signed-file>.xpi`) and confirm installation.
+5. Drag and drop the signed `.xpi` onto a Firefox window (or run `firefox <path-to-signed.xpi>`) and confirm installation.
 
 *Option B — CLI signing (handy for future edits):*
 1. Generate API keys at https://addons.mozilla.org/developers/addon/api/key/.
@@ -41,20 +41,22 @@ Release Firefox requires Mozilla-signed add-ons. This extension declares `"data_
 
 ### 2. Activate the Hyprland Gesture
 
-The gesture script is installed to:
-```
-/home/rodrigo/.lyne-dots/hyprland/.config/hypr/local/firefox-vertical-tab-swipe.lua
-```
-(It lives in `local/`, which is gitignored in `.lyne-dots` and automatically loaded by `hyprland.lua`.)
-
-Reload Hyprland in your terminal:
-```bash
-hyprctl reload
-```
-
-To reinstall after editing the repo copy:
+Install the gesture script with:
 ```bash
 ./scripts/install-hyprland.sh
+```
+This copies it to `${XDG_CONFIG_HOME:-$HOME/.config}/hypr/firefox-vertical-tab-swipe.lua`. To install into a different directory (for example, an auto-loaded drop-in folder or dotfiles repo), pass it as an argument or set `HYPR_CONFIG_DIR`:
+```bash
+./scripts/install-hyprland.sh ~/.config/hypr/local
+```
+
+If your `hyprland.lua` does not already auto-load files from that directory, add:
+```lua
+require("firefox-vertical-tab-swipe")
+```
+
+Then reload Hyprland:
+```bash
 hyprctl reload
 ```
 
@@ -109,9 +111,9 @@ lua tests/hyprland-gesture.test.lua
 ## Uninstall
 
 1. Remove the extension from `about:addons` (or restart Firefox if loaded as a temporary add-on).
-2. Delete the Hyprland local override and reload:
+2. Delete the Hyprland gesture script (and remove `require("firefox-vertical-tab-swipe")` from `hyprland.lua` if you added it), then reload:
    ```bash
-   rm /home/rodrigo/.lyne-dots/hyprland/.config/hypr/local/firefox-vertical-tab-swipe.lua
+   rm ~/.config/hypr/firefox-vertical-tab-swipe.lua   # or your custom install path
    hyprctl reload
    ```
 

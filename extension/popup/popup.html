@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vertical Tab Swipe</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <div class="brand">
+          <img src="../icons/icon.svg" alt="" class="logo" width="24" height="24" />
+          <h1>Vertical Tab Swipe</h1>
+        </div>
+        <label class="switch" title="Enable or disable tab switching">
+          <input type="checkbox" id="enabled" />
+          <span class="slider"></span>
+        </label>
+      </header>
+
+      <section class="card" aria-label="Settings">
+        <label class="setting-row">
+          <span>Wrap around at top/bottom</span>
+          <input type="checkbox" id="wrapAround" class="checkbox" />
+        </label>
+        <label class="setting-row">
+          <span>Invert direction (natural scroll)</span>
+          <input type="checkbox" id="invertDirection" class="checkbox" />
+        </label>
+        <label class="setting-row">
+          <span>Skip collapsed tab groups</span>
+          <input type="checkbox" id="skipCollapsedGroups" class="checkbox" />
+        </label>
+        <label class="setting-row">
+          <span>Skip pinned tabs</span>
+          <input type="checkbox" id="skipPinned" class="checkbox" />
+        </label>
+      </section>
+
+      <section class="card" aria-label="Shortcuts">
+        <div class="section-title">Shortcuts</div>
+        <div class="shortcut-row">
+          <span>Tab above</span>
+          <kbd id="shortcut-up">Alt+Shift+PageUp</kbd>
+        </div>
+        <div class="shortcut-row">
+          <span>Tab below</span>
+          <kbd id="shortcut-down">Alt+Shift+PageDown</kbd>
+        </div>
+        <p class="hint">
+          Customize in <code>about:addons</code> &rarr; gear icon &rarr; Manage Extension Shortcuts.
+        </p>
+      </section>
+
+      <section class="actions" aria-label="Quick test">
+        <button type="button" id="test-up" class="btn">&#9650; Switch Up</button>
+        <button type="button" id="test-down" class="btn">&#9660; Switch Down</button>
+      </section>
+    </main>
+
+    <script src="../tab-switcher.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

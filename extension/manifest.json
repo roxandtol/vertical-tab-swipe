@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "Vertical Tab Swipe",
+  "version": "1.0.0",
+  "description": "Smoothly switch vertical tabs via keyboard shortcuts driven by 3-finger trackpad gestures.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "vertical-tab-swipe@rodrigo.local",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "permissions": [
+    "storage",
+    "tabGroups"
+  ],
+  "background": {
+    "scripts": [
+      "tab-switcher.js",
+      "background.js"
+    ]
+  },
+  "action": {
+    "default_title": "Vertical Tab Swipe",
+    "default_popup": "popup/popup.html",
+    "default_icon": "icons/icon.svg"
+  },
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "commands": {
+    "switch-tab-up": {
+      "suggested_key": {
+        "default": "Alt+Shift+PageUp"
+      },
+      "description": "Switch to tab above (vertical tabs)"
+    },
+    "switch-tab-down": {
+      "suggested_key": {
+        "default": "Alt+Shift+PageDown"
+      },
+      "description": "Switch to tab below (vertical tabs)"
+    }
+  }
+}

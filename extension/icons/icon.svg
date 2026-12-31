@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <rect x="4" y="4" width="40" height="40" rx="10" fill="#1e2230"/>
+  <!-- Vertical tab sidebar -->
+  <rect x="8" y="8" width="15" height="32" rx="4" fill="#2b3146"/>
+  <rect x="10.5" y="11.5" width="10" height="4.5" rx="2" fill="#5e688a"/>
+  <rect x="10.5" y="19" width="10" height="5.5" rx="2" fill="#6ca0ff"/>
+  <rect x="10.5" y="27.5" width="10" height="4.5" rx="2" fill="#5e688a"/>
+  <rect x="10.5" y="34.5" width="10" height="3" rx="1.5" fill="#47506d"/>
+  <!-- Up/down swipe chevrons -->
+  <path d="M29 19 L33.5 14 L38 19" fill="none" stroke="#9ec0ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="33.5" y1="15.5" x2="33.5" y2="32.5" stroke="#6ca0ff" stroke-width="2.2" stroke-linecap="round" opacity="0.55"/>
+  <path d="M29 29 L33.5 34 L38 29" fill="none" stroke="#9ec0ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

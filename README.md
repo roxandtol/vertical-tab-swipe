@@ -114,3 +114,9 @@ lua tests/hyprland-gesture.test.lua
    rm /home/rodrigo/.lyne-dots/hyprland/.config/hypr/local/firefox-vertical-tab-swipe.lua
    hyprctl reload
    ```
+
+---
+
+## License
+
+Released into the public domain under [The Unlicense](LICENSE).
